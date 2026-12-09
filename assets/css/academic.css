@@ -1,0 +1,497 @@
+/* Bauhaus Academic & Resume Layout */
+.academic-page {
+    padding-bottom: 60px;
+}
+
+.academic-header {
+    padding: 56px 0 40px;
+    border-bottom: var(--border-thick);
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 32px;
+}
+
+.academic-header-main {
+    flex: 1;
+}
+
+.academic-header-main h1 {
+    font-size: clamp(38px, 6.5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+}
+
+.academic-header-main .affiliation {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--color-ink-light);
+    line-height: 1.4;
+}
+
+.academic-header-main .contact-bar {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    align-items: center;
+}
+
+.academic-header-main .contact-bar a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-ink);
+    border-bottom: 1.5px solid transparent;
+}
+
+.academic-header-main .contact-bar a:hover {
+    color: var(--color-accent-blog);
+    border-bottom-color: var(--color-accent-blog);
+}
+
+.academic-header-badge {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.bauhaus-badge-shape {
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-accent-life);
+    border: var(--border-medium);
+    border-radius: 50%;
+}
+
+.btn-print {
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    background-color: var(--color-paper-alt);
+    color: var(--color-ink);
+    border: var(--border-medium);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--color-ink);
+    transition:
+        transform var(--trans-fast),
+        box-shadow var(--trans-fast);
+}
+
+.btn-print:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 var(--color-ink);
+    background-color: var(--color-accent-portfolio);
+}
+
+/* Sections Grid */
+.academic-page .section-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
+    padding: 36px 0;
+    border-bottom: 2px solid var(--color-ink-faint);
+}
+
+.academic-page .section-row:last-of-type {
+    border-bottom: var(--border-thick);
+}
+
+.section-label {
+    position: relative;
+}
+
+.section-label h2 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--color-accent-blog);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    position: sticky;
+    top: 24px;
+}
+
+.section-label h2::before {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 4px;
+    background-color: var(--color-accent-portfolio);
+    margin-bottom: 8px;
+}
+
+.section-body {
+    min-width: 0;
+}
+
+/* Research Interests */
+.interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.interest-tags .tag-chip {
+    border: var(--border-thin);
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: var(--color-paper-alt);
+    color: var(--color-ink);
+    border-radius: 0; /* Bauhaus geometric rectangle */
+    box-shadow: 2px 2px 0 var(--color-ink-faint);
+    transition:
+        transform var(--trans-fast),
+        background-color var(--trans-fast),
+        color var(--trans-fast);
+}
+
+.interest-tags .tag-chip:hover {
+    background-color: var(--color-accent-blog);
+    color: var(--color-paper-alt);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+/* Education & Experience Items */
+.timeline-item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item .period {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink-light);
+    line-height: 1.5;
+}
+
+.timeline-item .org-role h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-ink);
+    line-height: 1.35;
+    margin-bottom: 4px;
+}
+
+.timeline-item .org-role .institution {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--color-ink-light);
+    margin-bottom: 6px;
+}
+
+.timeline-item .org-role .detail {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--color-ink);
+    opacity: 0.9;
+}
+
+/* News List */
+.news-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.news-item {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--color-ink-faint);
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.news-item:first-child {
+    padding-top: 0;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.news-date {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--color-accent-life);
+    flex-shrink: 0;
+    width: 90px;
+}
+
+.news-text {
+    flex: 1;
+}
+
+/* Selected Publications on Resume */
+.selected-pub-item {
+    padding: 18px 20px;
+    border: var(--border-medium);
+    background-color: var(--color-paper-alt);
+    margin-bottom: 16px;
+    box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.selected-pub-item:last-child {
+    margin-bottom: 16px;
+}
+
+.selected-pub-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    line-height: 1.35;
+}
+
+.selected-pub-title a {
+    color: var(--color-ink);
+}
+
+.selected-pub-title a:hover {
+    color: var(--color-accent-blog);
+}
+
+.selected-pub-meta {
+    font-size: 13px;
+    color: var(--color-ink-light);
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.selected-pub-meta strong {
+    color: var(--color-ink);
+}
+
+.selected-pub-links {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
+.selected-pub-links a {
+    padding: 2px 8px;
+    border: 1px solid var(--color-ink);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+}
+
+.selected-pub-links a:hover {
+    background-color: var(--color-accent-blog);
+    color: var(--color-paper-alt);
+}
+
+.view-all-pubs-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    color: var(--color-accent-blog);
+    margin-top: 8px;
+}
+
+.view-all-pubs-link:hover {
+    color: var(--color-accent-life);
+    text-decoration: underline;
+}
+
+/* Skills Matrix */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.skill-category {
+    border: var(--border-thin);
+    background-color: var(--color-paper-alt);
+    padding: 16px;
+}
+
+.skill-category h4 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-accent-blog);
+    margin-bottom: 10px;
+    border-bottom: 1.5px solid var(--color-ink-faint);
+    padding-bottom: 4px;
+}
+
+.skill-category p {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--color-ink);
+}
+
+/* Academic Service & Awards */
+.bullet-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.bullet-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 12px;
+    font-size: 14.5px;
+    line-height: 1.6;
+}
+
+.bullet-list li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    font-size: 9px;
+    color: var(--color-accent-life);
+    top: 2px;
+}
+
+.bullet-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Footer Contact */
+.academic-contact-footer {
+    padding: 32px 0 16px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.academic-contact-footer a {
+    font-weight: 700;
+    color: var(--color-accent-blog);
+}
+
+.academic-contact-footer a:hover {
+    color: var(--color-accent-life);
+    text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .academic-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 36px 0 28px;
+    }
+
+    .academic-header-badge {
+        flex-direction: row;
+        align-items: center;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .academic-page .section-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 24px 0;
+    }
+
+    .section-label h2 {
+        position: static;
+    }
+
+    .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .timeline-item .period {
+        font-size: 12px;
+    }
+
+    .news-item {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .news-date {
+        width: auto;
+    }
+}
+
+/* Print Stylesheet for CV export */
+@media print {
+    body {
+        background-color: #fff !important;
+        color: #000 !important;
+        font-size: 12pt;
+    }
+
+    .site-header,
+    .site-footer,
+    .btn-print,
+    .view-all-pubs-link,
+    .lang-switcher,
+    .lang-links {
+        display: none !important;
+    }
+
+    .wrap-reading {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .academic-header {
+        padding: 0 0 18pt !important;
+        border-bottom: 2pt solid #000 !important;
+    }
+
+    .academic-header-main h1 {
+        font-size: 24pt !important;
+    }
+
+    .academic-page .section-row {
+        grid-template-columns: 130pt 1fr !important;
+        gap: 16pt !important;
+        padding: 12pt 0 !important;
+        border-bottom: 1pt solid #ccc !important;
+        page-break-inside: avoid;
+    }
+
+    .selected-pub-item {
+        border: 1pt solid #000 !important;
+        box-shadow: none !important;
+        background-color: transparent !important;
+        page-break-inside: avoid;
+    }
+
+    .interest-tags .tag-chip {
+        border: 1pt solid #000 !important;
+        box-shadow: none !important;
+    }
+
+    a {
+        text-decoration: none !important;
+        color: #000 !important;
+    }
+}

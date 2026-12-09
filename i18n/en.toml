@@ -1,0 +1,86 @@
+[home]
+other = "Home / CV"
+
+[publications]
+other = "Publications"
+
+[site_nav]
+other = "Site Navigation"
+
+[back_to_home]
+other = "Back to Home"
+
+[academic_interests]
+other = "Research Interests"
+
+[academic_education]
+other = "Education"
+
+[academic_experience]
+other = "Research & Experience"
+
+[academic_news]
+other = "News & Updates"
+
+[academic_selected_publications]
+other = "Selected Publications"
+
+[academic_awards]
+other = "Honors & Awards"
+
+[academic_service]
+other = "Academic Service"
+
+[academic_skills]
+other = "Skills & Expertise"
+
+[academic_bio]
+other = "About & Bio"
+
+[academic_links]
+other = "Related Links"
+
+[academic_contact]
+other = "Contact: "
+
+[academic_print_cv]
+other = "Print / Export CV"
+
+[academic_view_all_pubs]
+other = "View All Publications →"
+
+[pub_abstract]
+other = "Abstract"
+
+[pub_bibtex]
+other = "BibTeX"
+
+[pub_copy_bibtex]
+other = "Copy BibTeX"
+
+[pub_copied]
+other = "Copied!"
+
+[pub_pdf]
+other = "PDF"
+
+[pub_code]
+other = "Code"
+
+[pub_details]
+other = "Details →"
+
+[pub_contributions]
+other = "Key Contributions"
+
+[all_publications]
+other = "All Publications"
+
+[filter_all]
+other = "All"
+
+[filter_conference]
+other = "Conferences"
+
+[filter_preprint]
+other = "Preprints"

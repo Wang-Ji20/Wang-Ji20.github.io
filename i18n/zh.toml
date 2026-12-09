@@ -1,0 +1,86 @@
+[home]
+other = "主页 / 简历"
+
+[publications]
+other = "论文成果"
+
+[site_nav]
+other = "网站导航"
+
+[back_to_home]
+other = "返回首页"
+
+[academic_interests]
+other = "研究方向"
+
+[academic_education]
+other = "教育背景"
+
+[academic_experience]
+other = "学术与工作经历"
+
+[academic_news]
+other = "动态与新闻"
+
+[academic_selected_publications]
+other = "代表性研究成果"
+
+[academic_awards]
+other = "荣誉与奖项"
+
+[academic_service]
+other = "学术服务"
+
+[academic_skills]
+other = "技能与专长"
+
+[academic_bio]
+other = "个人简介"
+
+[academic_links]
+other = "相关链接"
+
+[academic_contact]
+other = "联系方式："
+
+[academic_print_cv]
+other = "打印 / 导出简历"
+
+[academic_view_all_pubs]
+other = "查看全部论文 →"
+
+[pub_abstract]
+other = "摘要"
+
+[pub_bibtex]
+other = "BibTeX"
+
+[pub_copy_bibtex]
+other = "复制 BibTeX"
+
+[pub_copied]
+other = "已复制！"
+
+[pub_pdf]
+other = "论文 PDF"
+
+[pub_code]
+other = "开源代码"
+
+[pub_details]
+other = "详情 →"
+
+[pub_contributions]
+other = "核心贡献"
+
+[all_publications]
+other = "全部论文"
+
+[filter_all]
+other = "全部"
+
+[filter_conference]
+other = "会议论文"
+
+[filter_preprint]
+other = "预印本"

@@ -1,0 +1,30 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ if not .IsHome }}{{ .Title }} — {{ end }}{{ site.Title }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.bio }}{{ end }}">
+
+<link rel="stylesheet" href="{{ "fonts/fonts.css" | relURL }}">
+
+{{ $cssFiles := slice "css/variables.css" "css/base.css" "css/header.css" "css/hero.css" "css/portals.css"
+"css/life.css" "css/distill.css" "css/components.css" "css/lists.css" "css/footer.css" "css/academic.css"
+"css/publications.css" }}
+{{ $styles := slice }}
+{{ range $cssFiles }}
+{{ with resources.Get . }}
+{{ $styles = $styles | append . }}
+{{ end }}
+{{ end }}
+{{ $bundle := $styles | resources.Concat "css/bundle.css" | minify }}
+<link rel="stylesheet" href="{{ $bundle.RelPermalink }}">
+
+{{ with resources.Get "js/main.js" | minify }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
+
+{{ with resources.Get "js/academic.js" | minify }}
+<script src="{{ .RelPermalink }}" defer></script>
+{{ end }}
+
+{{ if or .Params.math site.Params.math (strings.Contains .RawContent "$") }}
+{{ partial "math.html" . }}
+{{ end }}

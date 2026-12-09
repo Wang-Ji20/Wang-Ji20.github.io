@@ -1,0 +1,234 @@
+.portal-section {
+    padding: 0 0 100px;
+}
+
+.portal-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+}
+
+.portal-head h2 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+}
+
+.portal-head span {
+    font-size: 13px;
+    font-family: var(--font-mono);
+    color: var(--color-ink-light);
+}
+
+.portal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.portal {
+    --card-accent: var(--color-ink);
+
+    background-color: var(--color-paper-alt);
+    color: var(--color-ink);
+    border: var(--border-thick);
+    padding: 28px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 200px;
+    text-decoration: none;
+    outline: none;
+    overflow: hidden;
+    transition:
+        transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        box-shadow 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.portal::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background-color: var(--card-accent);
+}
+
+.portal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.portal h3 {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 1.1;
+    color: var(--color-ink);
+}
+
+.portal p {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-ink-light);
+    max-width: 36ch;
+}
+
+.portal-glyph {
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.p-blog {
+    --card-accent: var(--color-accent-blog);
+}
+
+.p-blog .portal-glyph {
+    width: 14px;
+    height: 14px;
+    background-color: var(--color-accent-blog);
+}
+
+.p-portfolio {
+    --card-accent: var(--color-accent-portfolio);
+}
+
+.p-portfolio .portal-glyph {
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 14px solid var(--color-accent-portfolio);
+}
+
+.p-tools {
+    --card-accent: var(--color-accent-tools);
+}
+
+.p-tools .portal-glyph {
+    width: 15px;
+    height: 15px;
+    background-color: var(--color-accent-tools);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+.p-life {
+    --card-accent: var(--color-accent-life);
+}
+
+.p-life .portal-glyph {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--color-accent-life);
+}
+
+.p-about {
+    --card-accent: var(--color-ink);
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 108px;
+    padding: 24px 32px;
+}
+
+.p-about .portal-glyph {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-ink);
+}
+
+.p-about .portal-main {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+}
+
+.p-about .portal-top {
+    margin-bottom: 0;
+    gap: 12px;
+}
+
+.p-about p {
+    max-width: 52ch;
+    margin-top: 0;
+}
+
+.p-about .go {
+    margin-top: 0;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.portal .go {
+    font-size: 13px;
+    font-weight: 700;
+    align-self: flex-start;
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color-ink);
+    transition:
+        transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.2),
+        color var(--trans-fast);
+}
+
+.portal:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--color-ink);
+}
+
+.portal:hover .go {
+    color: var(--card-accent);
+    transform: translateX(5px);
+}
+
+.portal:active {
+    transform: translate(-1px, -1px);
+    box-shadow: 1px 1px 0px var(--color-ink);
+}
+
+.portal:focus-visible {
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--color-ink);
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+}
+
+.portal:focus-visible .go {
+    color: var(--card-accent);
+}
+
+@media (max-width: 768px) {
+    .portal-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .p-about {
+        grid-column: 1;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+        min-height: 180px;
+    }
+    .p-about .portal-main {
+        flex-direction: column;
+        gap: 8px;
+        align-items: flex-start;
+    }
+    .p-about .go {
+        margin-top: 16px;
+        align-self: flex-start;
+    }
+}

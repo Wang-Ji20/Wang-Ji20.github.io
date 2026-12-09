@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article class="wrap-reading distill-container" style="padding-top: 40px; padding-bottom: 60px;">
+  <header style="border-bottom: var(--border-thick); padding-bottom: 24px; margin-bottom: 32px;">
+    <h1 style="font-size: clamp(32px, 5vw, 48px); margin-bottom: 12px;">{{ .Title }}</h1>
+    {{ if .Date }}
+    <div style="font-family: var(--font-mono); font-size: 13px; color: var(--color-ink-light);">
+      {{ .Date.Format "2006-01-02" }}
+    </div>
+    {{ end }}
+  </header>
+
+  <div class="article-body">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,17 @@
+<div class="wrap">
+    <header class="site-header">
+        <a href="{{ " /" | relLangURL }}" class="logo" aria-label="{{ i18n " back_to_home" | default "Back to Home" }}">
+            <span class="logo-shape" aria-hidden="true"></span>
+            {{ site.Params.author | default site.Title }}
+        </a>
+        <nav class="site-nav" aria-label="{{ i18n " site_nav" | default "Site navigation" }}">
+            <a href="{{ " /" | relLangURL }}" {{ if .IsHome }}class="active" {{ end }}>{{ i18n "home" | default "Home / CV" }}</a>
+            {{ range site.Menus.main }}
+            {{ if ne .Identifier "home" }}
+            <a href="{{ .URL }}" {{ if in $.RelPermalink .URL }}class="active" {{ end }}>{{ .Name }}</a>
+            {{ end }}
+            {{ end }}
+            {{ partial "language-switcher.html" . }}
+        </nav>
+    </header>
+</div>

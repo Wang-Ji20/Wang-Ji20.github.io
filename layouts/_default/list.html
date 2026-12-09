@@ -1,0 +1,27 @@
+{{ define "main" }}
+<div class="wrap">
+  <section class="section-hero">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="section-content">{{ . }}</div>{{ end }}
+  </section>
+
+  <div class="cards-grid">
+    {{ range .Pages }}
+    <article class="content-card">
+      <div>
+        <div class="card-meta">
+          {{ if .Date }}<span>{{ .Date.Format "2006-01-02" }}</span>{{ end }}
+          {{ with .Params.tags }}<span class="tag-chip">{{ index . 0 }}</span>{{ end }}
+        </div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p>{{ .Summary | plainify | truncate 120 }}</p>
+      </div>
+      <div class="card-footer">
+        <a href="{{ .RelPermalink }}" class="read-more">{{ i18n "pub_details" | default "Read more →" }}</a>
+      </div>
+    </article>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,50 @@
+baseURL = '/'
+defaultContentLanguage = 'en'
+defaultContentLanguageInSubdir = false
+
+[params]
+author = 'Ji Wang'
+github = 'https://github.com/Wang-Ji20'
+math = true
+
+[markup]
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true
+[markup.goldmark.parser]
+[markup.goldmark.parser.attribute]
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['\[', '\]'], ['$$', '$$']]
+inline = [['\(', '\)'], ['$', '$']]
+[markup.tableOfContents]
+startLevel = 2
+endLevel = 4
+ordered = false
+
+[languages]
+[languages.en]
+locale = 'en-US'
+label = 'English'
+weight = 1
+title = "Ji Wang"
+
+[languages.en.params]
+author = 'Ji Wang'
+bio = "Notes on programming, research and reading."
+footerNote = 'Bauhaus Grid · Primary Colors · Functional Design'
+
+[[languages.en.menus.main]]
+identifier = 'home'
+name = 'Home'
+pageRef = '/'
+url = '/'
+weight = 10
+
+[[languages.en.menus.main]]
+identifier = 'blog'
+name = 'Blog'
+pageRef = '/blog'
+url = '/blog/'
+weight = 20

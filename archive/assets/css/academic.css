@@ -1,0 +1,137 @@
+/* Academic Page Layout */
+.academic-page {
+    padding-bottom: 40px;
+}
+
+.title-block {
+    padding: 64px 0 48px;
+    border-bottom: var(--border-thick);
+}
+
+.title-block h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    letter-spacing: -0.01em;
+}
+
+.title-block p {
+    margin-top: 14px;
+    font-size: 16px;
+    opacity: 0.8;
+    font-weight: 500;
+}
+
+.academic-page .row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-bottom: 2px solid rgba(21, 19, 15, 0.15);
+}
+
+.academic-page .row h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--blue);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.academic-page .row .content p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+.academic-page .row .content ul {
+    padding-left: 18px;
+}
+
+.academic-page .row .content li {
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.academic-page .row .content a {
+    font-weight: 600;
+}
+
+.academic-page .row .content a:hover {
+    color: var(--blue);
+}
+
+.interest-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.interest-tags span,
+.interest-tags .tag-chip {
+    border: var(--border-thin);
+    padding: 5px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    background-color: transparent;
+    display: inline-block;
+    transition:
+        background-color var(--trans-fast),
+        color var(--trans-fast);
+}
+
+.interest-tags .tag-chip:hover {
+    background-color: var(--blue);
+    color: var(--white);
+}
+
+.edu-item {
+    margin-bottom: 18px;
+}
+
+.edu-item:last-child {
+    margin-bottom: 0;
+}
+
+.edu-item .years {
+    font-size: 13px;
+    opacity: 0.6;
+    font-weight: 600;
+}
+
+.edu-item .school {
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 2px;
+}
+
+.edu-item .detail {
+    font-size: 14px;
+    opacity: 0.85;
+    margin-top: 3px;
+    line-height: 1.5;
+}
+
+.academic-contact-footer {
+    padding: 32px 0;
+    font-size: 13.5px;
+    border-top: var(--border-thin);
+    width: 100%;
+}
+
+.academic-contact-footer a {
+    font-weight: 700;
+}
+
+.academic-contact-footer a:hover {
+    color: var(--blue);
+}
+
+@media (max-width: 640px) {
+    .title-block {
+        padding: 40px 0 32px;
+    }
+    .academic-page .row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 24px 0;
+    }
+}

@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+main#main-content {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent-blog);
+    outline-offset: 2px;
+}
+
+::selection {
+    background-color: var(--color-accent-portfolio);
+    color: var(--color-ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: inherit;
+}
+
+:root {
+    --section-accent: var(--color-accent-life);
+}
+[data-section="blog"],
+.section-blog {
+    --section-accent: var(--color-accent-blog);
+}
+[data-section="portfolio"],
+.section-portfolio {
+    --section-accent: var(--color-accent-portfolio);
+}
+[data-section="tools"],
+.section-tools {
+    --section-accent: var(--color-accent-tools);
+}
+[data-section="life"],
+.section-life,
+[data-section="interests"] {
+    --section-accent: var(--color-accent-life);
+}
+[data-section="about"],
+.section-about {
+    --section-accent: var(--color-ink);
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--trans-fast);
+}
+
+a:hover {
+    color: var(--section-accent);
+}
+
+.article-body a,
+.text-link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+    transition:
+        color var(--trans-fast),
+        text-decoration-color var(--trans-fast);
+}
+
+.article-body a:hover,
+.text-link:hover {
+    color: var(--section-accent);
+    text-decoration-color: var(--section-accent);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.wrap {
+    width: 100%;
+    max-width: var(--wrap-max);
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.wrap-reading {
+    width: 100%;
+    max-width: var(--wrap-reading);
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+.wrap-distill {
+    width: 100%;
+    max-width: var(--wrap-distill);
+    margin: 0 auto;
+    padding: 0 32px;
+}
+
+@media (max-width: 640px) {
+    .wrap,
+    .wrap-reading,
+    .wrap-distill {
+        padding: 0 20px;
+    }
+}

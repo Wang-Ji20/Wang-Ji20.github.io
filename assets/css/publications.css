@@ -1,0 +1,346 @@
+/* Bauhaus Publications Layout */
+.pub-page {
+    padding-bottom: 80px;
+}
+
+.pub-hero {
+    padding: 56px 0 40px;
+    border-bottom: var(--border-thick);
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.pub-hero h1 {
+    font-size: clamp(38px, 6.5vw, 64px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+}
+
+.pub-hero p {
+    margin-top: 14px;
+    font-size: 16.5px;
+    color: var(--color-ink-light);
+    max-width: 60ch;
+    font-weight: 500;
+}
+
+.pub-hero-glyph {
+    position: absolute;
+    right: 0;
+    bottom: 24px;
+    width: 24px;
+    height: 24px;
+    background-color: var(--color-accent-portfolio);
+    border: var(--border-medium);
+}
+
+/* Publication Filters */
+.pub-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.filter-btn {
+    padding: 6px 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    background-color: var(--color-paper-alt);
+    color: var(--color-ink);
+    border: var(--border-medium);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--color-ink);
+    transition: all var(--trans-fast);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background-color: var(--color-ink);
+    color: var(--color-paper-alt);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--color-accent-blog);
+}
+
+/* Publication Cards */
+.pub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.pub-card {
+    border: var(--border-thick);
+    background-color: var(--color-paper-alt);
+    padding: 28px;
+    box-shadow: 4px 4px 0 var(--color-ink);
+    position: relative;
+    transition:
+        transform var(--trans-fast),
+        box-shadow var(--trans-fast);
+}
+
+.pub-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--color-ink);
+}
+
+.pub-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.pub-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pub-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border: 1.5px solid var(--color-ink);
+}
+
+.badge-oral {
+    background-color: var(--color-accent-life);
+    color: var(--color-paper-alt);
+}
+
+.badge-spotlight {
+    background-color: var(--color-accent-portfolio);
+    color: var(--color-ink);
+}
+
+.badge-poster,
+.badge-conf {
+    background-color: var(--color-accent-blog);
+    color: var(--color-paper-alt);
+}
+
+.badge-preprint {
+    background-color: var(--color-paper-tint);
+    color: var(--color-ink);
+}
+
+.pub-year {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--color-ink-light);
+}
+
+.pub-card-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.pub-card-title a {
+    color: var(--color-ink);
+}
+
+.pub-card-title a:hover {
+    color: var(--color-accent-blog);
+}
+
+.pub-authors {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--color-ink-light);
+    margin-bottom: 12px;
+}
+
+.pub-authors .author-me {
+    color: var(--color-ink);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: var(--color-accent-portfolio);
+    text-decoration-thickness: 3px;
+}
+
+.pub-venue-meta {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pub-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    border-top: 1.5px solid var(--color-ink-faint);
+    padding-top: 16px;
+}
+
+.pub-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    border: 1.5px solid var(--color-ink);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    cursor: pointer;
+    box-shadow: 2px 2px 0 var(--color-ink);
+    transition: all var(--trans-fast);
+}
+
+.pub-btn:hover {
+    background-color: var(--color-accent-blog);
+    color: var(--color-paper-alt);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--color-ink);
+}
+
+.pub-btn-primary {
+    background-color: var(--color-ink);
+    color: var(--color-paper-alt);
+}
+
+.pub-btn-primary:hover {
+    background-color: var(--color-accent-life);
+    color: var(--color-paper-alt);
+}
+
+/* Abstract Accordion */
+.pub-abstract-details {
+    margin-top: 16px;
+    border: 1.5px solid var(--color-ink);
+    background-color: var(--color-paper-tint);
+}
+
+.pub-abstract-details summary {
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.pub-abstract-details summary:hover {
+    background-color: var(--color-paper);
+}
+
+.pub-abstract-content {
+    padding: 14px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--color-ink);
+    border-top: 1px solid var(--color-ink-faint);
+}
+
+/* BibTeX Drawer */
+.bibtex-drawer {
+    display: none;
+    margin-top: 16px;
+    border: 2px solid var(--color-ink);
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    position: relative;
+}
+
+.bibtex-drawer.is-open {
+    display: block;
+}
+
+.bibtex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 14px;
+    background-color: rgba(255, 255, 255, 0.08);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-copy-bibtex {
+    background-color: var(--color-accent-portfolio);
+    color: var(--color-ink);
+    border: none;
+    padding: 3px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.btn-copy-bibtex:hover {
+    background-color: var(--color-paper-alt);
+}
+
+.bibtex-code {
+    padding: 14px;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    overflow-x: auto;
+    white-space: pre;
+    color: #e8e4d9;
+}
+
+/* Publication Single Page */
+.pub-single {
+    padding-bottom: 60px;
+}
+
+.pub-single-header {
+    padding: 48px 0 32px;
+    border-bottom: var(--border-thick);
+    margin-bottom: 32px;
+}
+
+.pub-single-header h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.pub-single-meta {
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 640px) {
+    .pub-card {
+        padding: 20px;
+    }
+
+    .pub-card-title {
+        font-size: 18px;
+    }
+
+    .pub-hero-glyph {
+        display: none;
+    }
+}

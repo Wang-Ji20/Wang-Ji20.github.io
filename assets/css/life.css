@@ -1,0 +1,174 @@
+.life-shell {
+    padding-bottom: 80px;
+}
+
+.life-header {
+    padding: 48px 0 32px;
+    border-bottom: var(--border-thick);
+    margin-bottom: 36px;
+}
+
+.life-header h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    margin-bottom: 12px;
+}
+
+.life-header p {
+    font-size: 16px;
+    color: var(--color-ink-light);
+    max-width: 60ch;
+}
+
+.life-nav-wrap {
+    margin-bottom: 40px;
+}
+
+.segmented-control {
+    display: inline-flex;
+    flex-wrap: wrap;
+    border: var(--border-thick);
+    background-color: var(--color-paper-alt);
+    padding: 4px;
+    gap: 4px;
+}
+
+.tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 10px 20px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    color: var(--color-ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition:
+        background-color var(--trans-fast),
+        color var(--trans-fast);
+}
+
+.tab-btn .tab-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-life);
+    font-size: 15px;
+    line-height: 1;
+    transition: color var(--trans-fast);
+}
+
+.tab-btn:hover {
+    background-color: var(--color-paper-tint);
+}
+
+.tab-btn.is-active,
+.tab-btn[aria-selected="true"] {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+}
+
+.tab-btn.is-active .tab-glyph,
+.tab-btn[aria-selected="true"] .tab-glyph {
+    color: var(--color-accent-life);
+}
+
+.tab-panel {
+    display: none;
+}
+
+.tab-panel.is-active {
+    display: block;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.life-placeholder-card {
+    border: var(--border-thick);
+    background-color: var(--color-paper-alt);
+    padding: 48px 36px;
+    position: relative;
+    max-width: 720px;
+    overflow: hidden;
+}
+
+.life-placeholder-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--color-accent-life);
+}
+
+.life-placeholder-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.life-placeholder-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--color-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent-life);
+    font-size: 24px;
+    background-color: color-mix(
+        in srgb,
+        var(--color-accent-life) 10%,
+        transparent
+    );
+}
+
+.life-placeholder-card h2 {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.life-placeholder-card .status-pill {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    background-color: color-mix(
+        in srgb,
+        var(--color-accent-life) 15%,
+        transparent
+    );
+    color: var(--color-accent-life);
+    border: 1px solid var(--color-accent-life);
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.life-placeholder-card p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-ink-light);
+    max-width: 54ch;
+}
+
+@media (max-width: 640px) {
+    .segmented-control {
+        display: flex;
+        width: 100%;
+    }
+    .tab-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+    .life-placeholder-card {
+        padding: 28px 20px;
+    }
+}

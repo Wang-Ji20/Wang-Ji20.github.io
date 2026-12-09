@@ -1,0 +1,96 @@
+{{ define "main" }}
+<div class="wrap-reading pub-single">
+    <header class="pub-single-header">
+        <div class="pub-badges" style="margin-bottom: 12px;">
+            {{ with .Params.badge }}
+            {{ if eq . "Oral" }}
+            <span class="pub-badge badge-oral">{{ . }}</span>
+            {{ else if eq . "Spotlight" }}
+            <span class="pub-badge badge-spotlight">{{ . }}</span>
+            {{ else if or (eq . "Preprint") (eq . "预印本") }}
+            <span class="pub-badge badge-preprint">{{ . }}</span>
+            {{ else }}
+            <span class="pub-badge badge-conf">{{ . }}</span>
+            {{ end }}
+            {{ else }}
+            {{ with .Params.venue }}
+            {{ if in . "Oral" }}
+            <span class="pub-badge badge-oral">Oral</span>
+            {{ else if in . "Spotlight" }}
+            <span class="pub-badge badge-spotlight">Spotlight</span>
+            {{ else if in . "Preprint" }}
+            <span class="pub-badge badge-preprint">Preprint</span>
+            {{ else }}
+            <span class="pub-badge badge-conf">Conference</span>
+            {{ end }}
+            {{ end }}
+            {{ end }}
+            {{ with .Date }}
+            <span class="pub-year">{{ .Format "2006" }}</span>
+            {{ end }}
+        </div>
+
+        <h1>{{ .Title }}</h1>
+
+        <div class="pub-single-meta">
+            <div class="pub-authors" style="font-size: 16px; margin-bottom: 8px;">
+                {{ $authorCount := len .Params.authors }}
+                {{ range $aIdx, $author := .Params.authors }}
+                {{ if eq $author (site.Params.author) }}
+                <span class="author-me">{{ $author }}</span>{{ if lt (add $aIdx 1) $authorCount }}, {{ end }}
+                {{ else }}
+                <span>{{ $author }}</span>{{ if lt (add $aIdx 1) $authorCount }}, {{ end }}
+                {{ end }}
+                {{ end }}
+            </div>
+
+            {{ with .Params.venue }}
+            <div style="font-weight: 700; color: var(--color-accent-blog);">
+                {{ . }}
+            </div>
+            {{ end }}
+        </div>
+
+        <div class="pub-actions">
+            {{ with .Params.pdf }}
+            <a href="{{ . }}" class="pub-btn pub-btn-primary" target="_blank" rel="noopener">
+                📄 {{ i18n "pub_pdf" | default "PDF" }}
+            </a>
+            {{ end }}
+
+            {{ with .Params.code }}
+            <a href="{{ . }}" class="pub-btn" target="_blank" rel="noopener">
+                💻 {{ i18n "pub_code" | default "Code" }}
+            </a>
+            {{ end }}
+
+            {{ with .Params.bibtex }}
+            <button type="button" class="pub-btn btn-toggle-bibtex" data-target="bibtex-single" aria-expanded="false">
+                🏷 {{ i18n "pub_bibtex" | default "BibTeX" }}
+            </button>
+            {{ end }}
+
+            <a href="{{ " /publications/" | relLangURL }}" class="pub-btn">
+                ← {{ i18n "publications" | default "Publications" }}
+            </a>
+        </div>
+
+        {{ with .Params.bibtex }}
+        <div class="bibtex-drawer" id="bibtex-single">
+            <div class="bibtex-header">
+                <span>BIBTEX CITATION</span>
+                <button type="button" class="btn-copy-bibtex" data-copied-text="{{ i18n " pub_copied" |
+                    default "Copied!" }}">
+                    {{ i18n "pub_copy_bibtex" | default "Copy BibTeX" }}
+                </button>
+            </div>
+            <pre class="bibtex-code"><code>{{ . | safeHTML }}</code></pre>
+        </div>
+        {{ end }}
+    </header>
+
+    <div class="article-body">
+        {{ .Content }}
+    </div>
+</div>
+{{ end }}

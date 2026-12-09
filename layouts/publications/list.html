@@ -1,0 +1,134 @@
+{{ define "main" }}
+<div class="wrap pub-page">
+    <!-- Hero Header -->
+    <header class="pub-hero">
+        <h1>{{ .Title }}</h1>
+        {{ with .Description }}<p>{{ . }}</p>{{ end }}
+        <div class="pub-hero-glyph" aria-hidden="true"></div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="pub-filter-bar">
+        <button type="button" class="filter-btn active" data-filter="all">
+            {{ i18n "filter_all" | default "All" }}
+        </button>
+        <button type="button" class="filter-btn" data-filter="conference">
+            {{ i18n "filter_conference" | default "Conferences" }}
+        </button>
+        <button type="button" class="filter-btn" data-filter="preprint">
+            {{ i18n "filter_preprint" | default "Preprints" }}
+        </button>
+    </div>
+
+    <!-- Publications List -->
+    <div class="pub-list">
+        {{ range $index, $page := .Pages.ByDate.Reverse }}
+        {{ $pubType := .Params.type | default "conference" }}
+        <article class="pub-card" data-type="{{ $pubType }}">
+            <div class="pub-card-top">
+                <div class="pub-badges">
+                    {{ with .Params.badge }}
+                    {{ if eq . "Oral" }}
+                    <span class="pub-badge badge-oral">{{ . }}</span>
+                    {{ else if eq . "Spotlight" }}
+                    <span class="pub-badge badge-spotlight">{{ . }}</span>
+                    {{ else if or (eq . "Preprint") (eq . "预印本") }}
+                    <span class="pub-badge badge-preprint">{{ . }}</span>
+                    {{ else }}
+                    <span class="pub-badge badge-conf">{{ . }}</span>
+                    {{ end }}
+                    {{ else }}
+                    {{ if in .Params.venue "Oral" }}
+                    <span class="pub-badge badge-oral">Oral</span>
+                    {{ else if in .Params.venue "Spotlight" }}
+                    <span class="pub-badge badge-spotlight">Spotlight</span>
+                    {{ else if eq $pubType "preprint" }}
+                    <span class="pub-badge badge-preprint">Preprint</span>
+                    {{ else }}
+                    <span class="pub-badge badge-conf">Conference</span>
+                    {{ end }}
+                    {{ end }}
+                </div>
+                {{ with .Date }}
+                <span class="pub-year">{{ .Format "2006" }}</span>
+                {{ end }}
+            </div>
+
+            <h2 class="pub-card-title">
+                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+            </h2>
+
+            <div class="pub-authors">
+                {{ $authorCount := len .Params.authors }}
+                {{ range $aIdx, $author := .Params.authors }}
+                {{ if eq $author (site.Params.author) }}
+                <span class="author-me">{{ $author }}</span>{{ if lt (add $aIdx 1) $authorCount }}, {{ end }}
+                {{ else }}
+                <span>{{ $author }}</span>{{ if lt (add $aIdx 1) $authorCount }}, {{ end }}
+                {{ end }}
+                {{ end }}
+            </div>
+
+            {{ with .Params.venue }}
+            <div class="pub-venue-meta">
+                <span>📍</span>
+                <span>{{ . }}</span>
+            </div>
+            {{ end }}
+
+            <div class="pub-actions">
+                {{ with .Params.pdf }}
+                <a href="{{ . }}" class="pub-btn pub-btn-primary" target="_blank" rel="noopener">
+                    📄 {{ i18n "pub_pdf" | default "PDF" }}
+                </a>
+                {{ end }}
+
+                {{ with .Params.code }}
+                <a href="{{ . }}" class="pub-btn" target="_blank" rel="noopener">
+                    💻 {{ i18n "pub_code" | default "Code" }}
+                </a>
+                {{ end }}
+
+                {{ with .Params.bibtex }}
+                <button type="button" class="pub-btn btn-toggle-bibtex" data-target="bibtex-{{ $index }}"
+                    aria-expanded="false">
+                    🏷 {{ i18n "pub_bibtex" | default "BibTeX" }}
+                </button>
+                {{ end }}
+
+                <a href="{{ .RelPermalink }}" class="pub-btn">
+                    {{ i18n "pub_details" | default "Details →" }}
+                </a>
+            </div>
+
+            <!-- Optional Abstract Preview -->
+            {{ with .Summary }}
+            <details class="pub-abstract-details">
+                <summary>
+                    <span>{{ i18n "pub_abstract" | default "Abstract" }}</span>
+                    <span>▾</span>
+                </summary>
+                <div class="pub-abstract-content">
+                    {{ . | plainify }}
+                </div>
+            </details>
+            {{ end }}
+
+            <!-- BibTeX Drawer -->
+            {{ with .Params.bibtex }}
+            <div class="bibtex-drawer" id="bibtex-{{ $index }}">
+                <div class="bibtex-header">
+                    <span>BIBTEX CITATION</span>
+                    <button type="button" class="btn-copy-bibtex" data-copied-text="{{ i18n " pub_copied" |
+                        default "Copied!" }}">
+                        {{ i18n "pub_copy_bibtex" | default "Copy BibTeX" }}
+                    </button>
+                </div>
+                <pre class="bibtex-code"><code>{{ . | safeHTML }}</code></pre>
+            </div>
+            {{ end }}
+        </article>
+        {{ end }}
+    </div>
+</div>
+{{ end }}

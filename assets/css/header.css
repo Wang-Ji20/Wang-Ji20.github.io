@@ -1,0 +1,115 @@
+header.site-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 0;
+    border-bottom: var(--border-thick);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+}
+
+.logo-shape {
+    width: 16px;
+    height: 16px;
+    background-color: var(--color-accent-life);
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.site-nav {
+    display: flex;
+    gap: 24px;
+    font-size: 13.5px;
+    font-weight: 600;
+    align-items: center;
+}
+
+.site-nav > a {
+    position: relative;
+    padding-bottom: 2px;
+}
+
+.site-nav > a:hover,
+.site-nav > a.active {
+    color: var(--color-accent-life);
+}
+
+.site-nav > a.active::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-accent-life);
+}
+
+.lang-switcher,
+.lang-links {
+    display: inline-flex;
+    align-items: center;
+    border: var(--border-medium);
+    padding: 1px;
+    background-color: var(--color-paper);
+    margin-left: 8px;
+    gap: 0;
+}
+
+.lang-item,
+.lang-link {
+    display: inline-block;
+    padding: 3px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--color-ink);
+    text-decoration: none;
+    line-height: 1;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.lang-item:hover,
+.lang-link:hover {
+    background-color: var(--color-paper-tint);
+    color: var(--color-accent-life);
+}
+
+.lang-item.active,
+.lang-link.active {
+    background-color: var(--color-ink);
+    color: var(--color-paper-alt);
+    cursor: default;
+    pointer-events: none;
+}
+
+.lang-item.active:hover,
+.lang-link.active:hover {
+    color: var(--color-paper-alt);
+    background-color: var(--color-ink);
+}
+
+@media (max-width: 768px) {
+    header.site-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 24px 0;
+    }
+    .site-nav {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+}

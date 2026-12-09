@@ -1,0 +1,7 @@
+<div class="wrap footer-wrap">
+    <footer class="site-footer">
+        <span>© {{ now.Format "2006" }} {{ site.Params.author | default site.Title }}</span>
+        <a href="{{ "privacy/" | relLangURL }}">Privacy</a>
+        <span class="footer-note">{{ site.Params.footerNote | default "Bauhaus Academic Grid · Primary Colors" }}</span>
+    </footer>
+</div>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ with .Language.Locale }}{{ . }}{{ else }}en-US{{ end }}">
+
+<head>
+  {{ partial "head.html" . }}
+</head>
+
+<body data-section="{{ .Section | default " home" }}">
+  {{ block "header" . }}
+  {{ partial "header.html" . }}
+  {{ end }}
+
+  <main id="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  {{ block "footer" . }}
+  {{ partial "footer.html" . }}
+  {{ end }}
+</body>
+
+</html>

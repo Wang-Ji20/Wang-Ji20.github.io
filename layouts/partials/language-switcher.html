@@ -1,0 +1,11 @@
+<div class="lang-links" role="navigation" aria-label="Language selection">
+  {{ if .IsTranslated }}
+  {{ range .AllTranslations }}
+  <a href="{{ .RelPermalink }}" class="lang-link{{ if eq .Lang $.Lang }} active{{ end }}"
+    hreflang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+  {{ end }}
+  {{ else }}
+  <a href="/" class="lang-link{{ if eq .Lang " en" }} active{{ end }}">English</a>
+  <a href="/zh/" class="lang-link{{ if eq .Lang " zh" }} active{{ end }}">中文</a>
+  {{ end }}
+</div>

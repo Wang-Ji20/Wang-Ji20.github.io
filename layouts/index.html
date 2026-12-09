@@ -1,0 +1,275 @@
+{{ define "main" }}
+<div class="wrap-reading academic-page">
+    <!-- Academic Bauhaus Header / Bio Card -->
+    <header class="academic-header">
+        <div class="academic-header-main">
+            <h1>{{ .Params.name | default site.Params.author }}</h1>
+            <p class="affiliation">{{ .Params.affiliation | default site.Params.affiliation }}</p>
+
+            <div class="contact-bar">
+                {{ with .Params.email | default site.Params.email }}
+                <a href="mailto:{{ . }}">
+                    <span>✉</span> {{ . }}
+                </a>
+                {{ end }}
+
+                {{ with .Params.google_scholar | default site.Params.googleScholar }}
+                <a href="{{ . }}" target="_blank" rel="noopener">
+                    <span>🎓</span> Google Scholar ↗
+                </a>
+                {{ end }}
+
+                {{ with .Params.github | default site.Params.github }}
+                <a href="{{ . }}" target="_blank" rel="noopener">
+                    <span>💻</span> GitHub ↗
+                </a>
+                {{ end }}
+            </div>
+        </div>
+
+        <div class="academic-header-badge">
+            <div class="bauhaus-badge-shape" aria-hidden="true"></div>
+            <button type="button" class="btn-print" aria-label="{{ i18n " academic_print_cv" |
+                default "Print / Export CV" }}">
+                ⎙ {{ i18n "academic_print_cv" | default "Print / Export CV" }}
+            </button>
+        </div>
+    </header>
+
+    <!-- Biography / Overview -->
+    {{ if .Content }}
+    <section class="section-row" aria-labelledby="section-bio">
+        <div class="section-label">
+            <h2 id="section-bio">{{ i18n "academic_bio" | default "About & Bio" }}</h2>
+        </div>
+        <div class="section-body article-body">
+            {{ .Content }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Research Interests -->
+    {{ with .Params.interests }}
+    <section class="section-row" aria-labelledby="section-interests">
+        <div class="section-label">
+            <h2 id="section-interests">{{ i18n "academic_interests" | default "Research Interests" }}</h2>
+        </div>
+        <div class="section-body">
+            <div class="interest-tags">
+                {{ range . }}
+                <span class="tag-chip">{{ . }}</span>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- News & Updates -->
+    {{ with .Params.news }}
+    <section class="section-row" aria-labelledby="section-news">
+        <div class="section-label">
+            <h2 id="section-news">{{ i18n "academic_news" | default "News & Updates" }}</h2>
+        </div>
+        <div class="section-body">
+            <ul class="news-list">
+                {{ range . }}
+                <li class="news-item">
+                    <span class="news-date">{{ .date }}</span>
+                    <span class="news-text">{{ .text | markdownify }}</span>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Education -->
+    {{ with .Params.education }}
+    <section class="section-row" aria-labelledby="section-edu">
+        <div class="section-label">
+            <h2 id="section-edu">{{ i18n "academic_education" | default "Education" }}</h2>
+        </div>
+        <div class="section-body">
+            {{ range . }}
+            <div class="timeline-item">
+                <div class="period">{{ .years }}</div>
+                <div class="org-role">
+                    <h3>{{ .degree | default .school }}</h3>
+                    {{ if and .degree .school }}<div class="institution">{{ .school }}</div>{{ end }}
+                    {{ with .detail }}<div class="detail">{{ . | markdownify }}</div>{{ end }}
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Research & Work Experience -->
+    {{ with .Params.experience }}
+    <section class="section-row" aria-labelledby="section-exp">
+        <div class="section-label">
+            <h2 id="section-exp">{{ i18n "academic_experience" | default "Research & Experience" }}</h2>
+        </div>
+        <div class="section-body">
+            {{ range . }}
+            <div class="timeline-item">
+                <div class="period">{{ .years }}</div>
+                <div class="org-role">
+                    <h3>{{ .role }}</h3>
+                    <div class="institution">{{ .institution }}</div>
+                    {{ with .detail }}<div class="detail">{{ . | markdownify }}</div>{{ end }}
+                </div>
+            </div>
+            {{ end }}
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Selected Publications -->
+    {{ $pubs := where site.RegularPages "Section" "publications" }}
+    {{ $selectedFromPages := where $pubs "Params.selected" true }}
+    {{ $hasSelectedParams := isset .Params "selected_publications" }}
+    {{ if or $hasSelectedParams (gt (len $selectedFromPages) 0) }}
+    <section class="section-row" aria-labelledby="section-selected-pubs">
+        <div class="section-label">
+            <h2 id="section-selected-pubs">{{ i18n "academic_selected_publications" | default "Selected Publications" }}
+            </h2>
+        </div>
+        <div class="section-body">
+            {{ if $hasSelectedParams }}
+            {{ range .Params.selected_publications }}
+            <div class="selected-pub-item">
+                <div class="selected-pub-title">
+                    <a href="{{ .url | default (.pdf | default " /publications/") }}">{{ .title }}</a>
+                </div>
+                <div class="selected-pub-meta">
+                    {{ range $idx, $a := .authors }}{{ if $idx }}, {{ end }}{{ if eq $a ($.Params.name | default
+                    site.Params.author) }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}
+                    <br>
+                    <em>{{ .venue }}</em> ({{ .year }})
+                </div>
+                <div class="selected-pub-links">
+                    {{ with .pdf }}<a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "pub_pdf" | default "PDF"
+                        }}</a>{{ end }}
+                    {{ with .code }}<a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "pub_code" | default "Code"
+                        }}</a>{{ end }}
+                    {{ with .url }}<a href="{{ . }}">{{ i18n "pub_details" | default "Details →" }}</a>{{ end }}
+                </div>
+            </div>
+            {{ end }}
+            {{ else }}
+            {{ range $selectedFromPages }}
+            <div class="selected-pub-item">
+                <div class="selected-pub-title">
+                    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                </div>
+                <div class="selected-pub-meta">
+                    {{ range $idx, $a := .Params.authors }}{{ if $idx }}, {{ end }}{{ if eq $a ($.Params.name | default
+                    site.Params.author) }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}
+                    <br>
+                    <em>{{ .Params.venue }}</em>{{ with .Date }} ({{ .Format "2006" }}){{ end }}
+                </div>
+                <div class="selected-pub-links">
+                    {{ with .Params.pdf }}<a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "pub_pdf" | default
+                        "PDF" }}</a>{{ end }}
+                    {{ with .Params.code }}<a href="{{ . }}" target="_blank" rel="noopener">{{ i18n "pub_code" | default
+                        "Code" }}</a>{{ end }}
+                    <a href="{{ .RelPermalink }}">{{ i18n "pub_details" | default "Details →" }}</a>
+                </div>
+            </div>
+            {{ end }}
+            {{ end }}
+
+            <a href="{{ " /publications/" | relLangURL }}" class="view-all-pubs-link">
+                {{ i18n "academic_view_all_pubs" | default "View All Publications →" }}
+            </a>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Honors & Awards -->
+    {{ with .Params.awards }}
+    <section class="section-row" aria-labelledby="section-awards">
+        <div class="section-label">
+            <h2 id="section-awards">{{ i18n "academic_awards" | default "Honors & Awards" }}</h2>
+        </div>
+        <div class="section-body">
+            <ul class="bullet-list">
+                {{ range . }}
+                <li>
+                    {{ if reflect.IsMap . }}
+                    <strong>{{ .years }}</strong>: {{ .title }}{{ with .detail }} — {{ . }}{{ end }}
+                    {{ else }}
+                    {{ . | markdownify }}
+                    {{ end }}
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Academic Service -->
+    {{ with .Params.service }}
+    <section class="section-row" aria-labelledby="section-service">
+        <div class="section-label">
+            <h2 id="section-service">{{ i18n "academic_service" | default "Academic Service" }}</h2>
+        </div>
+        <div class="section-body">
+            <ul class="bullet-list">
+                {{ range . }}
+                <li>{{ . | markdownify }}</li>
+                {{ end }}
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Skills & Expertise -->
+    {{ with .Params.skills }}
+    <section class="section-row" aria-labelledby="section-skills">
+        <div class="section-label">
+            <h2 id="section-skills">{{ i18n "academic_skills" | default "Skills & Expertise" }}</h2>
+        </div>
+        <div class="section-body">
+            <div class="skills-grid">
+                {{ range . }}
+                <div class="skill-category">
+                    <h4>{{ .category }}</h4>
+                    <p>{{ .items }}</p>
+                </div>
+                {{ end }}
+            </div>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Related Links -->
+    {{ with .Params.links }}
+    <section class="section-row" aria-labelledby="section-links">
+        <div class="section-label">
+            <h2 id="section-links">{{ i18n "academic_links" | default "Related Links" }}</h2>
+        </div>
+        <div class="section-body">
+            <ul class="bullet-list">
+                {{ range . }}
+                <li>
+                    <a href="{{ .url | relLangURL }}" {{ if .external }}target="_blank" rel="noopener" {{ end }}>
+                        {{ .title }} {{ if .external }}↗{{ else }}→{{ end }}
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+    </section>
+    {{ end }}
+
+    <!-- Academic Contact Footer -->
+    <div class="academic-contact-footer">
+        {{ i18n "academic_contact" | default "Contact: " }}
+        <a href="mailto:{{ .Params.email | default site.Params.email }}">
+            {{ .Params.email | default site.Params.email }}
+        </a>
+    </div>
+</div>
+{{ end }}

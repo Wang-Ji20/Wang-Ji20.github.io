@@ -1,0 +1,66 @@
+{{ define "main" }}
+<div class="wrap-reading academic-page">
+    <div class="title-block">
+        <h1>{{ .Params.name | default site.Params.author }}</h1>
+        <p>{{ .Params.affiliation }}</p>
+    </div>
+
+    {{ with .Params.interests }}
+    <div class="row">
+        <h2>{{ i18n "academic_interests" | default "Research Interests" }}</h2>
+        <div class="content interest-tags">
+            {{ range . }}
+            <span class="tag-chip">{{ . }}</span>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    {{ with .Params.education }}
+    <div class="row">
+        <h2>{{ i18n "academic_education" | default "Education" }}</h2>
+        <div class="content">
+            {{ range . }}
+            <div class="edu-item">
+                <div class="years">{{ .years }}</div>
+                <div class="school">{{ .school }}</div>
+                {{ with .detail }}<div class="detail">{{ . }}</div>{{ end }}
+            </div>
+            {{ end }}
+        </div>
+    </div>
+    {{ end }}
+
+    {{ if .Content }}
+    <div class="row">
+        <h2>{{ i18n "academic_bio" | default "Biography" }}</h2>
+        <div class="content">
+            {{ .Content }}
+        </div>
+    </div>
+    {{ end }}
+
+    {{ with .Params.links }}
+    <div class="row">
+        <h2>{{ i18n "academic_links" | default "Related Links" }}</h2>
+        <div class="content">
+            <ul>
+                {{ range . }}
+                <li>
+                    <a href="{{ .url | relLangURL }}" {{ if .external }}target="_blank" rel="noopener" {{ end }}>
+                        {{ .title }} {{ if .external }}↗{{ else }}→{{ end }}
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+        </div>
+    </div>
+    {{ end }}
+
+    <div class="academic-contact-footer">
+        {{ i18n "academic_contact" | default "Contact: " }}<a
+            href="mailto:{{ .Params.email | default site.Params.email }}">{{ .Params.email | default site.Params.email
+            }}</a>
+    </div>
+</div>
+{{ end }}
