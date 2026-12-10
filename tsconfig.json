@@ -1,0 +1,15 @@
+{
+  // Only for type checking the site's scripts (assets/js/*.ts) and for editors. Hugo compiles them
+  // itself with js.Build (layouts/partials/head.html), so the site needs no Node toolchain:
+  //   npx -p typescript tsc -p .
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "strict": true,
+    "noEmit": true,
+    "isolatedModules": true,
+    "moduleDetection": "force"
+  },
+  "include": ["assets/js"]
+}

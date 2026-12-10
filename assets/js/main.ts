@@ -5,10 +5,10 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
             const figure = btn.closest(".bauhaus-figure");
             if (!figure) return;
-            const panel = figure.querySelector(".alt-panel");
+            const panel = figure.querySelector<HTMLElement>(".alt-panel");
             if (!panel) return;
             const isExpanded = btn.getAttribute("aria-expanded") === "true";
-            btn.setAttribute("aria-expanded", !isExpanded);
+            btn.setAttribute("aria-expanded", String(!isExpanded));
             panel.classList.toggle("is-open", !isExpanded);
             if (!isExpanded) {
                 panel.focus();
@@ -21,9 +21,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (headings.length > 0 && tocLinks.length > 0) {
         let isClickScrolling = false;
-        let clickTimeout = null;
+        let clickTimeout: ReturnType<typeof setTimeout> | undefined;
 
-        const setActiveLink = (targetHref) => {
+        const setActiveLink = (targetHref: string) => {
             if (!targetHref) return;
             tocLinks.forEach((link) => {
                 if (link.getAttribute("href") === targetHref) {
@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tocLinks.forEach((link) => {
             link.addEventListener("click", () => {
                 const href = link.getAttribute("href");
-                setActiveLink(href);
+                setActiveLink(href ?? "");
                 isClickScrolling = true;
                 clearTimeout(clickTimeout);
                 clickTimeout = setTimeout(() => {
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 const item = document.createElement("div");
                 item.className = "sidenote-item";
                 const num = idx + 1;
-                const clone = li.cloneNode(true);
+                const clone = li.cloneNode(true) as Element;
                 const backref = clone.querySelector(".footnote-backref");
                 if (backref) backref.remove();
                 item.innerHTML = `<span class="sidenote-num">[${num}]</span> ${clone.innerHTML}`;
@@ -129,10 +129,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const segmentedControl = document.querySelector(".segmented-control");
     if (segmentedControl) {
-        const tabs = segmentedControl.querySelectorAll(".tab-btn");
+        const tabs = segmentedControl.querySelectorAll<HTMLElement>(".tab-btn");
         const panels = document.querySelectorAll(".life-shell .tab-panel");
 
-        const switchTab = (tabName, updateHash = true) => {
+        const switchTab = (tabName: string, updateHash = true) => {
             if (!tabName) return;
             const targetBtn = segmentedControl.querySelector(`[data-tab="${tabName}"]`);
             const targetPanel = document.getElementById(`panel-${tabName}`);
@@ -162,7 +162,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tabs.forEach((btn) => {
             btn.addEventListener("click", () => {
                 const tabName = btn.getAttribute("data-tab");
-                switchTab(tabName, true);
+                switchTab(tabName ?? "", true);
             });
         });
 
@@ -171,9 +171,10 @@ document.addEventListener("DOMContentLoaded", () => {
             switchTab(initialHash, false);
         }
 
-        segmentedControl.addEventListener("keydown", (e) => {
+        segmentedControl.addEventListener("keydown", (event) => {
+            const e = event as KeyboardEvent;
             const tabsArray = Array.from(tabs);
-            const currentIndex = tabsArray.indexOf(document.activeElement);
+            const currentIndex = tabsArray.indexOf(document.activeElement as HTMLElement);
             if (currentIndex === -1) return;
 
             let nextIndex = null;
@@ -187,7 +188,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 e.preventDefault();
                 tabsArray[nextIndex].focus();
                 const tabName = tabsArray[nextIndex].getAttribute("data-tab");
-                switchTab(tabName, true);
+                switchTab(tabName ?? "", true);
             }
         });
     }

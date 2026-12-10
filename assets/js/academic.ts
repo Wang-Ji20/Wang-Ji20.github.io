@@ -13,17 +13,17 @@ document.addEventListener("DOMContentLoaded", () => {
         btn.addEventListener("click", (e) => {
             e.preventDefault();
             const targetId = btn.getAttribute("data-target");
-            const drawer = document.getElementById(targetId);
+            const drawer = targetId && document.getElementById(targetId);
             if (drawer) {
                 const isOpen = drawer.classList.contains("is-open");
                 drawer.classList.toggle("is-open", !isOpen);
-                btn.setAttribute("aria-expanded", !isOpen);
+                btn.setAttribute("aria-expanded", String(!isOpen));
             }
         });
     });
 
     // Copy BibTeX to Clipboard
-    const copyBibtexBtns = document.querySelectorAll(".btn-copy-bibtex");
+    const copyBibtexBtns = document.querySelectorAll<HTMLElement>(".btn-copy-bibtex");
     copyBibtexBtns.forEach((btn) => {
         btn.addEventListener("click", async () => {
             const codeEl = btn
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Publication Category Filters
     const filterBtns = document.querySelectorAll(".filter-btn");
-    const pubCards = document.querySelectorAll(".pub-card");
+    const pubCards = document.querySelectorAll<HTMLElement>(".pub-card");
     if (filterBtns.length > 0 && pubCards.length > 0) {
         filterBtns.forEach((btn) => {
             btn.addEventListener("click", () => {
